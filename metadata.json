@@ -1,0 +1,6 @@
+{
+  "name": "Blood Donation Coordination Portal",
+  "description": "A web-based healthcare coordination platform connecting blood requesters, voluntary donors, verified hospitals, and administrators through structured incremental workflows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

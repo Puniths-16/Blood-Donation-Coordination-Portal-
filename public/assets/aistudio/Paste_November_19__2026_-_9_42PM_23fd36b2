@@ -1,0 +1,1224 @@
+# MASTER DEVELOPMENT PROMPT
+# Blood Donation Coordination Portal
+
+## 1. Project Overview
+
+Build a complete, functional, responsive web application named **Blood Donation Coordination Portal**.
+
+**Project details:**
+- Project Name: Blood Donation Coordination Portal
+- Domain: Healthcare and Blood Donation Coordination
+- Platform: Web Application
+- Development Model: Incremental Model
+- Development Tool: Google AI Studio
+- Project Level: Intermediate
+- Main Purpose: To connect blood requesters, voluntary blood donors, hospitals and administrators through one organised platform.
+
+The application should help people request blood, register as donors, allow hospitals to verify requests, match compatible available donors, and track the progress of blood requests.
+
+This is an academic Software Engineering and Project Management project. Keep the implementation suitable for an intermediate-level student project. Do not unnecessarily introduce advanced technologies or complicated features.
+
+---
+
+# 2. IMPORTANT DEVELOPMENT INSTRUCTIONS
+
+Follow these instructions throughout development:
+
+1. Build a real working web application, not just a static UI design.
+2. All buttons, forms, navigation links, dashboards, filters and actions must work.
+3. Use a proper database to store application information.
+4. Implement authentication and role-based access.
+5. Do not use hardcoded sample data as the permanent application database.
+6. Validate all form inputs.
+7. Display appropriate success messages, error messages and loading indicators.
+8. Make the application responsive for desktop, tablet and mobile screens.
+9. Maintain a clean, professional healthcare-related design.
+10. Do not create unnecessary features outside the defined project scope.
+11. Do not remove or simplify any of the requirements in this prompt.
+12. Never display a successful submission message unless the operation actually succeeds.
+13. Maintain consistent database relationships and status values throughout the application.
+14. Protect sensitive user information and uploaded documents.
+15. Do not claim that the application provides medical diagnoses or determines medical fitness for blood donation.
+
+## Incremental development requirement
+
+Develop this application using the Incremental Model.
+
+Do not pretend that the entire application was developed incrementally after building everything at once.
+
+Develop and test the following increments in order:
+
+- Increment 1: Authentication, common user account, profiles and user dashboard.
+- Increment 2: Donor registration, blood report upload and blood request creation.
+- Increment 3: Hospital registration, admin verification, hospital dashboard and request priority.
+- Increment 4: Donor matching, donor accept/decline and notifications.
+- Increment 5: Payment for rare/limited-availability requests, donation history, reports, security improvements and final testing.
+
+At the end of each increment:
+- Check that the previous increment still works.
+- Test the newly added features.
+- Fix errors before proceeding.
+- Keep the existing database structure consistent.
+- Provide a short summary of what was implemented.
+- Do not leave unfinished buttons or fake functionality.
+
+---
+
+# 3. TECHNOLOGY AND APPLICATION ARCHITECTURE
+
+Use a suitable, maintainable full-stack architecture supported by Google AI Studio.
+
+Preferred technology choices:
+
+- Frontend: React with TypeScript.
+- UI styling: Tailwind CSS or an equivalent supported styling system.
+- Backend: Secure server-side functions or API endpoints.
+- Database: Firebase Firestore.
+- Authentication: Firebase Authentication.
+- Document storage: Firebase Storage.
+- Server-side logic: Firebase Cloud Functions or an equivalent supported backend.
+- Notifications: In-app notifications.
+- Payment: Sandbox/test payment integration only.
+
+If a preferred technology is unavailable, use an equivalent supported technology while preserving all required functionality.
+
+Keep database access and sensitive operations on the server side wherever possible.
+
+Do not expose secret keys, payment credentials or administrator credentials in frontend code.
+
+---
+
+# 4. USER ROLES AND DASHBOARDS
+
+The application must have exactly three main dashboard types.
+
+## A. User Dashboard
+
+One common dashboard for:
+- Normal users/requesters.
+- Registered blood donors.
+
+Do not create a separate donor dashboard.
+
+Every user starts with a normal account. A user can optionally become a donor using the same account.
+
+A user who is not a donor must still be able to request blood.
+
+### User Dashboard features
+
+- View personal profile.
+- Create blood requests.
+- View submitted blood requests.
+- Track request status.
+- View request priority.
+- Become a donor.
+- View and edit donor profile.
+- Upload and renew blood reports.
+- View blood report status.
+- Update donor availability.
+- View donor matching notifications.
+- Accept or decline donation requests.
+- View donation history.
+- View in-app notifications.
+
+Show donor-related options only when the user has registered as a donor.
+
+## B. Hospital Dashboard
+
+Only registered and admin-approved hospitals can access this dashboard.
+
+### Hospital Dashboard features
+
+- View hospital profile.
+- View blood requests assigned to that hospital.
+- Review individual blood requests.
+- Verify or reject blood requests.
+- View requester and patient/reference information necessary for processing the request.
+- View request priority.
+- View matching donor information.
+- Review uploaded donor blood reports.
+- Approve or reject donor report documents.
+- Identify rare or limited-availability requests.
+- Update request progress.
+- View completed requests.
+- View relevant notifications.
+
+A hospital must only access the requests assigned to its own hospital account.
+
+## C. Admin Dashboard
+
+The admin manages the overall application.
+
+### Admin Dashboard features
+
+- View dashboard statistics.
+- Manage registered users.
+- View donor profiles.
+- Manage donor accounts.
+- View hospital registration applications.
+- Verify hospitals.
+- Approve or reject hospital registration applications.
+- Monitor all blood requests.
+- View request statuses.
+- Monitor donor blood report verification statuses.
+- View payment records.
+- View rare/limited-availability requests.
+- View active and completed requests.
+- Generate basic statistics and reports.
+
+The admin must have a secure, protected account. Do not allow normal users or hospitals to register themselves as administrators.
+
+---
+
+# 5. USER REGISTRATION AND LOGIN
+
+Create a common registration and login system for normal users.
+
+### User registration fields
+
+- Full name.
+- Email address.
+- Mobile number.
+- Password.
+- Confirm password.
+- Location.
+- Address.
+
+### Login
+
+Allow users to log in using their registered credentials.
+
+After login, redirect them to the User Dashboard.
+
+### Account behaviour
+
+- A single account can be used to request blood and register as a donor.
+- Users do not need to create another account to become donors.
+- A user can be both a requester and a donor.
+- Users who are not donors must not be displayed in donor matching results.
+- Users should be able to update their personal details.
+
+Implement proper authentication, password protection and session management.
+
+---
+
+# 6. OPTIONAL DONOR REGISTRATION
+
+On the User Dashboard, provide a clearly visible button:
+
+**Become a Donor**
+
+When a user selects it, open the donor registration form.
+
+### Donor registration fields
+
+1. Age.
+2. Gender.
+3. Blood group.
+4. Current location.
+5. Address or area.
+6. Contact number.
+7. Last donation date.
+8. Current donor availability.
+9. Blood test date.
+10. Blood report upload.
+11. Additional supporting information, if necessary.
+
+### Donor registration rules
+
+- Blood group is compulsory.
+- Blood report upload is compulsory.
+- Blood test date is compulsory.
+- Donor availability must be recorded.
+- Validate uploaded file types and file sizes.
+- Store the report securely.
+- Save the donor's report test date separately from the report upload date.
+
+After successful registration, create a donor profile linked to the existing user account.
+
+The donor should be able to edit their profile and update their availability later.
+
+Important: The system must not independently determine medical eligibility based on age, gender, donation history or a blood report. Medical screening is the responsibility of qualified hospital/blood-bank personnel.
+
+---
+
+# 7. BLOOD REPORT UPLOAD AND EXPIRY MONITORING
+
+Implement a feature called:
+
+**Blood Test Date-Based Report Expiry Monitoring and Automatic Renewal Notifications**
+
+This feature is important and must be implemented correctly.
+
+### A. Blood report date
+
+Calculate report age from the actual blood test date printed on the uploaded report.
+
+Do not calculate report age from the upload date.
+
+Store these two dates separately:
+
+- Blood test date.
+- Report upload date.
+
+### B. Project-defined report freshness rules
+
+Use the following rules:
+
+| Time since blood test | Status | System action |
+|---|---|---|
+| 0–14 days | Recent | Accept for hospital review |
+| 15–20 days | Renewal Reminder | Notify donor to upload a new report |
+| 21 days or more | Outdated | Require a new report |
+
+These are project-defined document freshness rules, not official medical expiry standards.
+
+### C. Automatic monitoring
+
+The application must calculate report age automatically.
+
+Use a daily scheduled backend check where supported.
+
+Also check report age:
+- When a donor logs in.
+- When the donor opens their donor profile.
+- Before including the donor in matching results.
+- When the hospital reviews the donor profile.
+
+Do not rely only on the donor logging in to trigger expiry checks.
+
+### D. Notifications
+
+When the report becomes 15 days old, display:
+
+"Your blood report is getting old. Please upload your latest blood report."
+
+When the report reaches 21 days, display:
+
+"Your blood report is outdated. Please upload a newly tested blood report to update your donor profile."
+
+### E. Expired report behaviour
+
+When the report becomes 21 days old or older:
+
+- Change the report status to Outdated.
+- Show a visible warning on the User Dashboard.
+- Ask the donor to upload a fresh report.
+- Temporarily exclude the donor from new matching results until a new report is uploaded and reviewed.
+- Do not delete the previous report automatically.
+
+### F. New report upload
+
+When a donor uploads a new report:
+
+- Save the new report securely.
+- Record the new blood test date.
+- Record the new upload date.
+- Recalculate the report age using the new test date.
+- Set the new report status to Pending Hospital Review.
+- Notify the hospital or authorised reviewer.
+- Keep the donor excluded from matching until the new report is reviewed and approved.
+
+Once the hospital approves the report and it is within the 14-day freshness period, set its document status to Verified and Recent.
+
+If it becomes outdated again, repeat the process automatically.
+
+### G. Hospital responsibility
+
+The hospital must be able to:
+- Open the uploaded report securely.
+- View its test date.
+- View its upload date.
+- Approve the document.
+- Reject the document.
+- Enter a reason for rejection.
+
+The system must only store and display reports. It must not interpret laboratory values or declare someone medically fit to donate.
+
+---
+
+# 8. BLOOD REQUEST CREATION
+
+Any registered user must be able to request blood, whether or not they are a donor.
+
+Provide a button:
+
+**Request Blood**
+
+### Blood request form fields
+
+1. Patient name or reference ID.
+2. Required blood group.
+3. Blood component, if applicable and supported.
+4. Number of units required.
+5. Hospital name.
+6. Hospital location.
+7. Required date.
+8. Contact number.
+9. Additional information.
+10. Request priority, calculated automatically by the system.
+
+### Hospital selection
+
+Hospital selection is compulsory.
+
+The requester must select the hospital where the patient is admitted or receiving treatment.
+
+Display registered and approved hospitals in a searchable dropdown.
+
+Do not allow requests to be assigned to unverified hospital accounts.
+
+If the required hospital is not listed, allow the requester to indicate that it is not available and submit the hospital details for admin review.
+
+Do not automatically send such a request to donors until the hospital has been registered, verified and the request has been assigned appropriately.
+
+### After submission
+
+- Save the request in the database.
+- Generate a unique request ID.
+- Assign it to the selected hospital.
+- Set its initial status to Created.
+- Notify the selected hospital.
+- Display the request in the user's dashboard.
+
+---
+
+# 9. DYNAMIC REQUEST PRIORITY CALCULATION
+
+Implement automatic request priority calculation based on the number of days remaining until the required date.
+
+Use these exact rules:
+
+| Days remaining | Priority |
+|---|---|
+| More than 7 days | Normal |
+| 4–7 days | Moderate |
+| 2–3 days | Urgent |
+| 0–1 day | Critical |
+
+### Important rules
+
+- Calculate priority automatically.
+- Do not let the requester manually select a different priority.
+- Recalculate priority as the required date approaches.
+- Display the priority in the User, Hospital and Admin Dashboards.
+- Do not describe this as a medical emergency classification.
+- If the required date has already passed, flag the request as Past Due and require appropriate status handling.
+
+The priority is an administrative coordination indicator only.
+
+---
+
+# 10. HOSPITAL REGISTRATION
+
+Hospitals must have a separate registration option on the login page.
+
+Provide:
+
+- User Registration.
+- Hospital Registration.
+- Login.
+
+### Hospital registration form
+
+Fields:
+
+1. Hospital name.
+2. Hospital registration number.
+3. Hospital address.
+4. City.
+5. Area/location.
+6. Official email address.
+7. Contact number.
+8. Hospital representative name.
+9. Password.
+10. Confirm password.
+11. Hospital registration certificate upload.
+12. Other supporting documents, if required.
+
+### Hospital registration workflow
+
+1. Hospital submits its registration form.
+2. System creates the hospital account.
+3. Account status becomes Pending Verification.
+4. Admin receives a notification.
+5. Admin opens the hospital application.
+6. Admin checks submitted details and uploaded documents.
+7. Admin approves or rejects the registration.
+8. The hospital receives a notification.
+9. Approved hospitals can log in and access the Hospital Dashboard.
+10. Rejected or pending hospitals cannot access the Hospital Dashboard.
+
+### Admin verification checks
+
+Admin should be able to check:
+
+- Hospital name.
+- Registration number.
+- Registration certificate.
+- Hospital address.
+- Contact information.
+- Duplicate hospital registrations.
+
+Provide three possible hospital registration statuses:
+
+- Pending Verification.
+- Approved.
+- Rejected.
+
+Allow the admin to provide a rejection reason.
+
+Important: This is a manual document-review process for the academic project. Do not claim that the application independently verifies hospital registration with a government database.
+
+Hospital registration verification and individual blood request verification are two different processes.
+
+---
+
+# 11. HOSPITAL BLOOD REQUEST VERIFICATION
+
+After a requester submits a blood request, it goes to the selected hospital.
+
+The hospital must review the request before donor matching starts.
+
+### Hospital verification process
+
+The hospital should be able to view:
+
+- Request ID.
+- Patient/reference information.
+- Requester's contact information.
+- Required blood group.
+- Number of units.
+- Required date.
+- Request priority.
+- Request details.
+
+The hospital can:
+
+- Verify the request.
+- Reject the request.
+- Add a reason or remark.
+- Update the request status.
+
+### Verification rules
+
+- Only the selected, approved hospital can verify its assigned request.
+- Unverified requests must not trigger donor matching.
+- Rejected requests must not trigger donor matching.
+- When the request is verified, the system can begin donor matching.
+
+---
+
+# 12. DONOR MATCHING SYSTEM
+
+Implement a donor matching system that considers more than just blood group.
+
+The matching system should identify suitable available donors and rank them.
+
+### Matching factors
+
+Use these factors:
+
+**1. Blood group compatibility**
+
+- Check the donor's blood group against the requested blood group.
+- Compatibility must be based on the requested blood component.
+- Use a configurable compatibility table reviewed and approved by qualified medical staff.
+- Never assume that every blood group is compatible.
+- Do not send notifications to incompatible donors.
+
+**2. Donor location**
+
+Compare the donor's registered location with the selected hospital's location.
+
+Use simple location/area matching.
+
+Possible location categories:
+- Same area.
+- Nearby area.
+- Same city.
+- Other locations.
+
+Do not implement GPS tracking or live maps.
+
+**3. Donor availability**
+
+Only donors who have marked themselves Available should be included in new matching results.
+
+If a donor is Unavailable, exclude them.
+
+**4. Donor profile status**
+
+Only active donor profiles should be considered.
+
+**5. Blood report status**
+
+The donor must have:
+- A report that is within the project's 14-day freshness period.
+- A report approved by the hospital.
+
+Donors with pending, rejected or outdated reports must not be included in matching.
+
+**6. Last donation date**
+
+Display the donor's last donation date to the hospital for review.
+
+Do not automatically decide medical eligibility based only on the last donation date. The hospital must apply its medical screening rules.
+
+### Donor matching score
+
+Implement a simple ranking score to help arrange compatible donors.
+
+Use the following example:
+
+| Factor | Score |
+|---|---:|
+| Same area as hospital | 40 |
+| Nearby area | 25 |
+| Same city, farther away | 10 |
+| Donor available | 30 |
+| Active donor profile | 30 |
+
+Maximum score: 100.
+
+Blood group compatibility and approved, recent report status are mandatory filters, not scoring factors.
+
+A donor who fails a mandatory condition must not be included, regardless of score.
+
+Sort eligible donors by matching score, highest first.
+
+Display the matching score and matching reasons to the hospital.
+
+Do not describe this score as a medical suitability score.
+
+### Matching results
+
+Show:
+- Donor name.
+- Blood group.
+- Area/location.
+- Availability.
+- Report status.
+- Last donation date.
+- Matching score.
+- Contact details only where access is authorised.
+
+The hospital should be able to view suitable donor results and initiate the donor notification process.
+
+Do not implement GPS tracking, AI matching or complex medical compatibility algorithms.
+
+---
+
+# 13. DONOR ACCEPT AND DECLINE SYSTEM
+
+When a verified blood request has matching donors:
+
+1. Send in-app notifications to matching donors.
+2. Donors can open the request details.
+3. Donors can select Accept or Decline.
+4. Save the response in the database.
+5. Notify the requester and hospital when a donor accepts.
+6. Update the request's donor response information.
+
+Donors must not be forced to accept requests.
+
+Allow multiple suitable donors to respond.
+
+The hospital must be able to view all donor responses and coordinate the next steps.
+
+Do not automatically mark the request Completed simply because a donor accepts.
+
+---
+
+# 14. REQUEST TRACKING AND STATUS MANAGEMENT
+
+Implement the following main request status flow:
+
+Created → Hospital Verification → Verified → Matching → Donor Accepted → Completed.
+
+Also support:
+- Rejected.
+- Cancelled.
+- No Matching Donors.
+- Past Due, where appropriate.
+
+### Status rules
+
+- Created: Request submitted by requester.
+- Hospital Verification: Waiting for hospital review.
+- Verified: Hospital has approved the request.
+- Matching: System is finding suitable donors.
+- Donor Accepted: At least one donor has accepted.
+- Completed: Hospital or authorised user confirms completion.
+- Rejected: Hospital rejects the request.
+- Cancelled: Requester or authorised hospital cancels the request.
+- No Matching Donors: No eligible donors found.
+
+Maintain a status history with timestamps.
+
+The requester must be able to track the request from the User Dashboard.
+
+Hospitals must be able to monitor requests assigned to them.
+
+Admins must be able to monitor all requests.
+
+---
+
+# 15. IN-APP NOTIFICATION SYSTEM
+
+Create a working in-app notification system.
+
+Notifications should be generated for:
+
+### User notifications
+
+- Blood request submitted successfully.
+- Hospital verifies a request.
+- Hospital rejects a request.
+- Request status changes.
+- Matching donors found, where appropriate.
+- Donor accepts a request.
+- Donor blood report renewal reminder.
+- Donor blood report becomes outdated.
+- New report requires hospital review.
+- Hospital approves or rejects a donor report.
+
+### Donor notifications
+
+- New matching blood request.
+- Request details and required date.
+- Accept or decline response.
+- Report renewal reminder.
+- Report outdated warning.
+- Report approval or rejection.
+
+### Hospital notifications
+
+- New hospital registration application, for admin.
+- New blood request assigned to hospital.
+- Donor report awaiting review.
+- Donor accepts a request.
+- Request status changes.
+
+### Admin notifications
+
+- New hospital registration.
+- New hospital document submission.
+- New system activity requiring admin review.
+
+Provide:
+- Notification icon.
+- Unread notification count.
+- Notification list.
+- Read/unread status.
+- Timestamp.
+- Relevant page navigation.
+
+Do not implement SMS or WhatsApp integration.
+
+---
+
+# 16. RARE OR LIMITED-AVAILABILITY REQUESTS AND PAYMENT
+
+Normal blood requests must remain free.
+
+For requests identified as rare or limited in availability, the application may apply a coordination/service fee.
+
+### Rare request identification
+
+The classification must be determined through:
+- Hospital identification.
+- Defined system criteria.
+
+Do not invent medical definitions of rare blood groups.
+
+The hospital should be able to flag a request for rare/limited availability.
+
+The system may also identify limited donor availability based on matching results and defined rules.
+
+The hospital or authorised admin should be able to review this classification.
+
+### Payment rules
+
+- Normal blood requests: No payment.
+- Rare/limited-availability requests: Applicable coordination/service fee.
+- Use a test/sandbox payment flow only.
+- Do not transfer money to individual blood donors.
+- Do not sell blood.
+- Do not implement payments to donors.
+
+### Payment workflow
+
+1. Request is identified as rare/limited availability.
+2. Applicable fee is displayed.
+3. User reviews the fee.
+4. User proceeds to sandbox payment.
+5. Payment success or failure is recorded.
+6. Payment status is displayed.
+7. The system records the transaction ID, amount, date and status.
+
+Use configurable fee values rather than hardcoding an unsupported real-world price.
+
+Support:
+- Pending.
+- Successful.
+- Failed.
+
+Do not use real payment credentials or process actual money in the academic demonstration.
+
+---
+
+# 17. DONATION HISTORY
+
+Maintain a donation history for registered donors.
+
+Display:
+
+- Donation date.
+- Related request ID, if available.
+- Hospital.
+- Donation status.
+- Relevant remarks.
+
+Allow authorised hospital/admin users to update donation records.
+
+Do not automatically declare a donor medically eligible or ineligible based only on donation history.
+
+---
+
+# 18. ADMIN STATISTICS AND REPORTS
+
+Create a simple Admin Dashboard with useful statistics.
+
+Display:
+
+- Total registered users.
+- Total registered donors.
+- Total registered hospitals.
+- Pending hospital registrations.
+- Approved hospitals.
+- Total blood requests.
+- Active requests.
+- Completed requests.
+- Rejected requests.
+- Pending donor report reviews.
+- Outdated donor reports.
+- Successful payments.
+- Failed payments.
+
+Use simple charts and summary cards.
+
+Make sure the displayed numbers come from actual database records.
+
+Do not show fabricated statistics in the live application.
+
+If demonstration data is needed, clearly label it as sample/demo data.
+
+---
+
+# 19. DATABASE DESIGN
+
+Create a proper database structure.
+
+Use separate collections/tables for:
+
+### Users
+- userId
+- fullName
+- email
+- phone
+- address
+- location
+- password/authentication reference
+- role
+- accountStatus
+- createdAt
+
+### Donors
+- donorId
+- userId
+- age
+- gender
+- bloodGroup
+- location
+- address
+- lastDonationDate
+- availability
+- donorProfileStatus
+- createdAt
+
+### BloodReports
+- reportId
+- donorId
+- fileLocation
+- bloodTestDate
+- uploadDate
+- reportAge
+- freshnessStatus
+- hospitalVerificationStatus
+- reviewedBy
+- reviewDate
+- rejectionReason
+
+### Hospitals
+- hospitalId
+- hospitalName
+- registrationNumber
+- address
+- city
+- location
+- email
+- phone
+- representativeName
+- documentLocation
+- verificationStatus
+- rejectionReason
+- verifiedBy
+- verificationDate
+- createdAt
+
+### BloodRequests
+- requestId
+- requesterId
+- hospitalId
+- patientReference
+- bloodGroup
+- bloodComponent
+- unitsRequired
+- requiredDate
+- location
+- contactNumber
+- requestPriority
+- requestStatus
+- isRareOrLimited
+- createdAt
+- updatedAt
+
+### DonorResponses
+- responseId
+- requestId
+- donorId
+- responseStatus
+- responseDate
+
+### Notifications
+- notificationId
+- recipientId
+- title
+- message
+- notificationType
+- relatedRecordId
+- isRead
+- createdAt
+
+### Payments
+- paymentId
+- requestId
+- userId
+- amount
+- transactionId
+- paymentStatus
+- paymentDate
+
+### DonationHistory
+- historyId
+- donorId
+- requestId
+- hospitalId
+- donationDate
+- donationStatus
+- remarks
+
+### RequestStatusHistory
+- historyId
+- requestId
+- previousStatus
+- newStatus
+- updatedBy
+- remarks
+- timestamp
+
+Create appropriate indexes and database relationships.
+
+Use server-side validation to prevent unauthorised changes.
+
+Never store plain-text passwords.
+
+---
+
+# 20. SECURITY AND PRIVACY
+
+Security is important because the application stores personal information and blood reports.
+
+Implement:
+
+1. Secure authentication.
+2. Role-based access control.
+3. Protected admin routes.
+4. Protected hospital routes.
+5. Users can access their own profiles and requests.
+6. Hospitals can access only their assigned requests.
+7. Admin can manage application records.
+8. Secure blood report and hospital document storage.
+9. File type and file size validation.
+10. Server-side input validation.
+11. Protection against unauthorised database access.
+12. Secure handling of payment information.
+13. Avoid exposing sensitive donor information unnecessarily.
+14. Do not publicly expose uploaded medical documents.
+15. Maintain timestamps and audit information for important actions.
+
+Do not expose a donor's full medical report to every requester.
+
+---
+
+# 21. USER INTERFACE AND DESIGN
+
+Create a clean, modern and professional healthcare-related interface.
+
+### Design direction
+
+- Use a white or very light background.
+- Use dark red and soft red as the main blood donation theme colours.
+- Use green for verified/successful statuses.
+- Use orange or yellow for pending/warning statuses.
+- Use red for rejected or outdated statuses.
+- Use readable typography.
+- Use simple icons.
+- Use clean dashboard cards.
+- Use clear navigation.
+- Avoid unnecessary animations.
+- Avoid cluttered layouts.
+- Keep forms simple and easy to understand.
+
+### Main pages
+
+1. Landing Page.
+2. About the Portal.
+3. User Registration.
+4. User Login.
+5. Hospital Registration.
+6. Hospital Login.
+7. User Dashboard.
+8. Donor Registration.
+9. Blood Request Form.
+10. Blood Request Tracking.
+11. Donor Profile.
+12. Blood Report Management.
+13. Hospital Dashboard.
+14. Hospital Request Verification.
+15. Hospital Donor Report Review.
+16. Admin Dashboard.
+17. Hospital Verification Management.
+18. Payment Page.
+19. Notification Page.
+20. Profile Settings.
+
+### Landing page
+
+Include:
+- Project name and logo.
+- Short explanation of the platform.
+- Request Blood button.
+- Become a Donor button.
+- Hospital Registration button.
+- Login button.
+- Explanation of how the portal works.
+- Basic project information.
+
+---
+
+# 22. IMPORTANT BUSINESS RULES
+
+Follow these rules consistently:
+
+1. Any registered user can request blood.
+2. Donor registration is optional.
+3. One user account can act as both requester and donor.
+4. Hospitals must be separately registered.
+5. Admin must approve hospitals before dashboard access.
+6. Requester must select a registered, approved hospital.
+7. Hospital must verify a blood request before matching begins.
+8. Blood group compatibility is mandatory for donor matching.
+9. Donor availability is mandatory for matching.
+10. Donor profile must be active.
+11. Donor report must be recent and hospital-approved for matching.
+12. Report age is calculated from the blood test date, not upload date.
+13. A report becomes subject to a renewal reminder at 15 days.
+14. A report is outdated at 21 days or older under this project's rules.
+15. A fresh report must be reviewed by the hospital.
+16. Donors can accept or decline requests.
+17. Request priority is calculated automatically.
+18. Normal blood requests are free.
+19. Only rare/limited-availability requests may have a coordination/service fee.
+20. No payment is made to individual donors.
+21. Hospitals are responsible for actual medical screening.
+22. The system does not diagnose medical conditions or determine medical fitness.
+
+---
+
+# 23. FEATURES THAT MUST NOT BE ADDED
+
+Keep the project within the defined scope.
+
+Do not add:
+
+- GPS/live donor tracking.
+- Google Maps integration.
+- SMS or WhatsApp integration.
+- Artificial Intelligence.
+- Blockchain.
+- Real-time chat.
+- Mobile application.
+- External hospital API integration.
+- Complex medical compatibility engine.
+- Automated medical diagnosis.
+- Automatic medical fitness decisions.
+- Payments to donors.
+- Blood selling or purchasing.
+- Unnecessary advanced technologies.
+
+---
+
+# 24. TESTING REQUIREMENTS
+
+Test all major workflows.
+
+### User tests
+- Register a user.
+- Log in and log out.
+- Create a blood request.
+- Select a hospital.
+- Track a request.
+- Register as a donor.
+- Update donor availability.
+- Upload a blood report.
+
+### Blood report tests
+- Upload a report tested 5 days ago.
+- Upload a report tested 14 days ago.
+- Check a report tested 15 days ago.
+- Check a report tested 20 days ago.
+- Check a report tested 21 days ago.
+- Upload a new report after expiry.
+- Verify that the hospital can approve or reject the report.
+- Verify that outdated reports are excluded from matching.
+
+### Hospital tests
+- Register a hospital.
+- Verify pending status.
+- Log in before approval and confirm dashboard access is blocked.
+- Approve the hospital as admin.
+- Log in after approval.
+- Receive a blood request.
+- Verify and reject requests.
+- Review donor reports.
+
+### Donor matching tests
+- Compatible blood group.
+- Incompatible blood group.
+- Same-area donor.
+- Nearby-area donor.
+- Unavailable donor.
+- Inactive donor.
+- Pending report.
+- Rejected report.
+- Outdated report.
+- Hospital-approved recent report.
+- Donor accept and decline.
+
+### Priority tests
+- More than 7 days.
+- 4 to 7 days.
+- 2 to 3 days.
+- 0 to 1 day.
+- Past required date.
+
+### Payment tests
+- Normal request with no payment.
+- Rare/limited request with payment.
+- Successful sandbox payment.
+- Failed sandbox payment.
+
+### Security tests
+- Normal user trying to access admin pages.
+- Unverified hospital trying to access the Hospital Dashboard.
+- Hospital trying to access another hospital's requests.
+- User trying to access another user's private information.
+- Unauthorised document access.
+
+Fix all important bugs before considering the application complete.
+
+---
+
+# 25. FINAL ACCEPTANCE CRITERIA
+
+The application is considered complete only when:
+
+- All three dashboards work.
+- User registration and login work.
+- Hospital registration and admin approval work.
+- Optional donor registration works.
+- Blood requests can be created and tracked.
+- Hospital selection is compulsory.
+- Hospital request verification works.
+- Request priority is calculated correctly.
+- Blood report upload works.
+- Blood report freshness is calculated from the test date.
+- Renewal reminders appear at the correct time.
+- Outdated reports are excluded from matching.
+- Hospital report review works.
+- Donor matching uses blood group compatibility, location, availability, profile status and report status.
+- Donor ranking works.
+- Donors can accept and decline.
+- In-app notifications work.
+- Request status tracking works.
+- Rare/limited-availability payment works in test mode.
+- Donation history works.
+- Admin statistics use real database data.
+- Role-based access and document security work.
+- The application is responsive.
+- All major workflows have been tested.
+
+---
+
+# 26. HOW TO START BUILDING
+
+Do not attempt to implement the entire application in one uncontrolled step.
+
+Start with **Increment 1 only**.
+
+First, provide:
+1. Proposed application architecture.
+2. Database structure.
+3. Page structure.
+4. Authentication and role design.
+5. Development plan.
+
+Then implement Increment 1:
+
+- Landing page.
+- User registration.
+- User login.
+- Common user account.
+- User profile.
+- Basic User Dashboard.
+- Protected navigation.
+
+Test Increment 1 before proceeding.
+
+After Increment 1 is working, proceed to Increment 2, then Increment 3, Increment 4 and Increment 5.
+
+Preserve previous functionality when adding each new increment.
+
+At the end, provide:
+- Completed feature list.
+- Database structure.
+- Application architecture.
+- Test results.
+- Known limitations.
+- Instructions for running the application.
+
+**FINAL INSTRUCTION:**
+
+Build a complete, functional and secure Blood Donation Coordination Portal that follows every requirement in this document. Prioritise correctness, usability, proper database relationships and genuine working functionality over decorative UI. Do not silently skip any feature. If an integration or scheduled operation cannot be completed in the available environment, clearly explain the limitation and implement the closest functional alternative without pretending it works.
