@@ -369,7 +369,9 @@ export interface SafeNotification {
   createdAt: string;
 }
 
-const dataDir = path.resolve(process.cwd(), 'data');
+const dataDir = process.env.DATA_DIR
+  ? path.resolve(process.env.DATA_DIR)
+  : path.resolve(process.cwd(), 'data');
 if (!fs.existsSync(dataDir)) {
   fs.mkdirSync(dataDir, { recursive: true });
 }
@@ -601,6 +603,13 @@ export function initializeDatabase(): void {
     CREATE INDEX IF NOT EXISTS idx_donation_history_donor ON donation_history(donor_id, donation_date);
     CREATE INDEX IF NOT EXISTS idx_donation_history_hospital ON donation_history(hospital_id, donation_date);
     CREATE INDEX IF NOT EXISTS idx_donation_history_request ON donation_history(request_id);
+
+    -- Self-bootstrapping deployment configuration (auto-generated persistent secrets)
+    CREATE TABLE IF NOT EXISTS portal_config (
+      config_key TEXT PRIMARY KEY,
+      config_value TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
   `);
 
   // Safe migration for existing SQLite databases created prior to Increment 5
@@ -616,6 +625,39 @@ export function initializeDatabase(): void {
   bootstrapAdminAccount();
   syncAllBloodReportFreshness();
   syncAllRequestPriorities();
+}
+
+/**
+ * Retrieves or atomically generates a persistent cryptographic secret stored in SQLite
+ * so fresh deployments work out-of-the-box without hardcoded fallback secrets.
+ */
+export function getOrCreatePortalSecret(configKey: string): string {
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS portal_config (
+      config_key TEXT PRIMARY KEY,
+      config_value TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
+  `);
+
+  const existing = db
+    .prepare('SELECT config_value FROM portal_config WHERE config_key = ? LIMIT 1')
+    .get(configKey) as { config_value: string } | undefined;
+
+  if (existing?.config_value) {
+    return existing.config_value;
+  }
+
+  const generated = crypto.randomBytes(48).toString('hex');
+  db.prepare(
+    'INSERT OR IGNORE INTO portal_config (config_key, config_value, created_at) VALUES (?, ?, ?)',
+  ).run(configKey, generated, new Date().toISOString());
+
+  const confirmed = db
+    .prepare('SELECT config_value FROM portal_config WHERE config_key = ? LIMIT 1')
+    .get(configKey) as { config_value: string };
+
+  return confirmed.config_value;
 }
 
 function bootstrapAdminAccount(): void {

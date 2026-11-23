@@ -3,8 +3,12 @@ import fs from 'fs';
 import multer from 'multer';
 import path from 'path';
 
-export const BLOOD_REPORTS_DIR = path.resolve(process.cwd(), 'uploads', 'blood-reports');
-export const HOSPITAL_DOCS_DIR = path.resolve(process.cwd(), 'uploads', 'hospital-docs');
+const uploadsRoot = process.env.UPLOADS_DIR
+  ? path.resolve(process.env.UPLOADS_DIR)
+  : path.resolve(process.cwd(), 'uploads');
+
+export const BLOOD_REPORTS_DIR = path.join(uploadsRoot, 'blood-reports');
+export const HOSPITAL_DOCS_DIR = path.join(uploadsRoot, 'hospital-docs');
 
 for (const dir of [BLOOD_REPORTS_DIR, HOSPITAL_DOCS_DIR]) {
   if (!fs.existsSync(dir)) {

@@ -1,6 +1,13 @@
 import type { NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
-import { db, type DbUserRow, type SafeUser, toSafeUser, type UserRole } from './db.ts';
+import {
+  db,
+  getOrCreatePortalSecret,
+  toSafeUser,
+  type DbUserRow,
+  type SafeUser,
+  type UserRole,
+} from './db.ts';
 
 export const AUTH_COOKIE_NAME = 'bdcp_session';
 const TOKEN_TTL = '7d';
@@ -20,8 +27,20 @@ declare global {
   }
 }
 
+let cachedJwtSecret: string | null = null;
+
 function getJwtSecret(): string {
-  return process.env.JWT_SECRET || 'bdcp-incremental-dev-jwt-secret-key-2026';
+  if (cachedJwtSecret) return cachedJwtSecret;
+
+  const envSecret = process.env.JWT_SECRET?.trim();
+  if (envSecret && envSecret.length >= 16 && !envSecret.startsWith('CHANGE_ME')) {
+    cachedJwtSecret = envSecret;
+    return cachedJwtSecret;
+  }
+
+  // Zero-config self-setup: generate & persist a unique random secret per deployment
+  cachedJwtSecret = getOrCreatePortalSecret('jwt_signing_secret');
+  return cachedJwtSecret;
 }
 
 export function signSessionToken(user: SafeUser): string {
@@ -36,12 +55,11 @@ export function signSessionToken(user: SafeUser): string {
 function isHttpsRequest(req?: Request): boolean {
   if (req) {
     const forwardedProto = req.headers['x-forwarded-proto'];
-    if (req.secure || forwardedProto === 'https') return true;
+    const proto = Array.isArray(forwardedProto) ? forwardedProto[0] : forwardedProto;
+    if (req.secure || proto?.split(',')[0]?.trim() === 'https') return true;
+    return false;
   }
-  return (
-    process.env.NODE_ENV === 'production' ||
-    (process.env.APP_URL?.startsWith('https://') ?? false)
-  );
+  return process.env.APP_URL?.startsWith('https://') ?? false;
 }
 
 export function setAuthCookie(res: Response, token: string, req?: Request): void {
@@ -96,13 +114,13 @@ export function requireAuth(req: Request, res: Response, next: NextFunction): vo
       .get(decoded.sub) as DbUserRow | undefined;
 
     if (!row) {
-      clearAuthCookie(res);
+      clearAuthCookie(res, req);
       res.status(401).json({ error: 'Session is no longer valid. Please sign in again.' });
       return;
     }
 
     if (row.account_status !== 'active') {
-      clearAuthCookie(res);
+      clearAuthCookie(res, req);
       res.status(403).json({ error: 'Your account is currently suspended. Contact the portal administrator.' });
       return;
     }
@@ -110,7 +128,7 @@ export function requireAuth(req: Request, res: Response, next: NextFunction): vo
     req.user = toSafeUser(row);
     next();
   } catch {
-    clearAuthCookie(res);
+    clearAuthCookie(res, req);
     res.status(401).json({ error: 'Session expired or invalid. Please sign in again.' });
   }
 }
